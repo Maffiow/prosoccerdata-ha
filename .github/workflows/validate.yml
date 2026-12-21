@@ -28,8 +28,21 @@ jobs:
           category: integration
 
   tests:
-    name: Tests
+    name: Tests on Home Assistant ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Newest Home Assistant release, through its own test package.
+          - name: latest
+            install: -r requirements_test.txt
+          # The oldest release hacs.json claims to support. Only the community
+          # package pytest-homeassistant-custom-component, which stopped at
+          # 2026.10, reaches back this far; 0.13.317 is its first release on
+          # 2026.3, and it brings that Home Assistant with it.
+          - name: "2026.3 (minimum)"
+            install: pytest-homeassistant-custom-component==0.13.317 pytest-cov
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -38,7 +51,8 @@ jobs:
       - name: Install the test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements_test.txt
+          pip install ${{ matrix.install }}
+          python -c "from homeassistant.const import __version__; print('Home Assistant', __version__)"
       - name: Run the tests
         run: |
           pytest --cov=custom_components.prosoccerdata --cov-report=term-missing --cov-fail-under=95

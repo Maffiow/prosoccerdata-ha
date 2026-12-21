@@ -1,4 +1,8 @@
-pytest-homeassistant-custom-component
+# pytest-homeassistant is Home Assistant's own test package (since 2026.12).
+# Each of its releases pins the Home Assistant release of the same version,
+# so this tracks the newest one.
+pytest-homeassistant
+pytest-cov
 
 # habluetooth 10 renamed util.recover_adapter, which the test harness still
 # patches. Home Assistant pins an older habluetooth itself; pip does not apply
