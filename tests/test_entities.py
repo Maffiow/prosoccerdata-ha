@@ -15,6 +15,7 @@ from custom_components.prosoccerdata.api import ProSoccerDataError
 from custom_components.prosoccerdata.const import DOMAIN
 
 from .conftest import PLAYER, setup_integration
+from .harness import async_fire_time_changed
 
 MEMBER = str(PLAYER["platformMemberId"])
 
@@ -34,9 +35,7 @@ async def test_entities_are_created_on_one_device(
     )
     assert entities
 
-    device = device_registry.async_get_device_by_identifier(
-        (DOMAIN, MEMBER), mock_config_entry.entry_id
-    )
+    device = device_registry.async_get_device(identifiers={(DOMAIN, MEMBER)})
     assert device is not None
     assert device.name == "Sam Peeters"
     assert device.manufacturer == "ProSoccerData"
@@ -145,11 +144,7 @@ async def test_entities_go_unavailable_without_data(
     coordinator.data = None
 
     freezer.tick(coordinator.update_interval + timedelta(minutes=1))
-    async_fire = __import__(
-        "pytest_homeassistant_custom_component.common",
-        fromlist=["async_fire_time_changed"],
-    ).async_fire_time_changed
-    async_fire(hass, dt_util.utcnow() + coordinator.update_interval)
+    async_fire_time_changed(hass, dt_util.utcnow() + coordinator.update_interval)
     await hass.async_block_till_done()
 
     assert hass.states.get("sensor.sam_peeters_last_match").state == STATE_UNAVAILABLE

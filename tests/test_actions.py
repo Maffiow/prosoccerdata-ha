@@ -7,14 +7,12 @@ from unittest.mock import AsyncMock
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from pytest_homeassistant_custom_component.components.diagnostics import (
-    get_diagnostics_for_config_entry,
-)
 
 from custom_components.prosoccerdata.api import AuthError, ProSoccerDataError
 from custom_components.prosoccerdata.const import CONF_PASSWORD, DOMAIN
 
 from .conftest import PASSWORD, PLAYER, setup_integration
+from .harness import get_diagnostics_for_config_entry
 
 MEMBER = PLAYER["platformMemberId"]
 

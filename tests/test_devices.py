@@ -66,9 +66,7 @@ async def test_a_tracked_device_cannot_be_deleted_by_hand(
     """Deleting a tracked player's device is refused; it would just come back."""
     await setup_integration(hass, mock_config_entry)
 
-    device = device_registry.async_get_device_by_identifier(
-        (DOMAIN, MEMBER), mock_config_entry.entry_id
-    )
+    device = device_registry.async_get_device(identifiers={(DOMAIN, MEMBER)})
     assert device is not None
 
     assert not await async_remove_config_entry_device(

@@ -6,10 +6,6 @@ from datetime import datetime
 
 import pytest
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.test_util.aiohttp import (
-    AiohttpClientMocker,
-    mock_aiohttp_client,
-)
 
 from custom_components.prosoccerdata.api import (
     AuthError,
@@ -19,6 +15,7 @@ from custom_components.prosoccerdata.api import (
 from custom_components.prosoccerdata.const import LOGIN_URL, POSSIBLE_USERS_URL
 
 from .conftest import EMAIL, PASSWORD, PLAYER
+from .harness import AiohttpClientMocker, mock_aiohttp_client
 
 PLAT = PLAYER["platformURL"]
 API = PLAYER["apiURL"]

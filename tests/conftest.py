@@ -8,7 +8,6 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.prosoccerdata.const import (
     CONF_EMAIL,
@@ -16,6 +15,8 @@ from custom_components.prosoccerdata.const import (
     CONF_PLAYERS,
     DOMAIN,
 )
+
+from .harness import MockConfigEntry
 
 EMAIL = "parent@example.test"
 PASSWORD = "hunter2"
