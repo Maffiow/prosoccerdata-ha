@@ -8,6 +8,9 @@
     "@Maffiow"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [],
   "documentation": "https://github.com/Maffiow/prosoccerdata-ha",
   "integration_type": "service",
