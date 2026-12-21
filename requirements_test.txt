@@ -1,1 +1,6 @@
 pytest-homeassistant-custom-component
+
+# habluetooth 10 renamed util.recover_adapter, which the test harness still
+# patches. Home Assistant pins an older habluetooth itself; pip does not apply
+# its constraints here, so cap it.
+habluetooth<10
