@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 
 from custom_components.prosoccerdata.const import (
     CONF_EMAIL,
@@ -197,3 +198,22 @@ async def setup_integration(
     await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     return entry
+
+
+def device_with_identifier(
+    device_registry: dr.DeviceRegistry,
+    entry: MockConfigEntry,
+    identifier: tuple[str, str],
+) -> dr.DeviceEntry | None:
+    """The device of one config entry that carries this identifier.
+
+    The registry's own lookups differ across the releases this integration
+    supports: 2026.3 has no async_get_device_by_identifier, and 2026.12
+    refuses async_get_device, because identifiers are no longer unique
+    across config entries. Walking the entry's own devices works in both,
+    and an entry here has one device per player anyway.
+    """
+    for device in dr.async_entries_for_config_entry(device_registry, entry.entry_id):
+        if identifier in device.identifiers:
+            return device
+    return None

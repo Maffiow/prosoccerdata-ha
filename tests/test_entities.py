@@ -14,7 +14,7 @@ from homeassistant.util import dt as dt_util
 from custom_components.prosoccerdata.api import ProSoccerDataError
 from custom_components.prosoccerdata.const import DOMAIN
 
-from .conftest import PLAYER, setup_integration
+from .conftest import PLAYER, device_with_identifier, setup_integration
 from .harness import async_fire_time_changed
 
 MEMBER = str(PLAYER["platformMemberId"])
@@ -35,7 +35,9 @@ async def test_entities_are_created_on_one_device(
     )
     assert entities
 
-    device = device_registry.async_get_device(identifiers={(DOMAIN, MEMBER)})
+    device = device_with_identifier(
+        device_registry, mock_config_entry, (DOMAIN, MEMBER)
+    )
     assert device is not None
     assert device.name == "Sam Peeters"
     assert device.manufacturer == "ProSoccerData"

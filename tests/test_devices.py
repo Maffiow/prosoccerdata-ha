@@ -12,7 +12,12 @@ from homeassistant.helpers import entity_registry as er
 from custom_components.prosoccerdata import async_remove_config_entry_device
 from custom_components.prosoccerdata.const import CONF_PLAYERS, DOMAIN
 
-from .conftest import PLAYER, SECOND_PLAYER, setup_integration
+from .conftest import (
+    PLAYER,
+    SECOND_PLAYER,
+    device_with_identifier,
+    setup_integration,
+)
 
 MEMBER = str(PLAYER["platformMemberId"])
 SECOND_MEMBER = str(SECOND_PLAYER["platformMemberId"])
@@ -66,7 +71,9 @@ async def test_a_tracked_device_cannot_be_deleted_by_hand(
     """Deleting a tracked player's device is refused; it would just come back."""
     await setup_integration(hass, mock_config_entry)
 
-    device = device_registry.async_get_device(identifiers={(DOMAIN, MEMBER)})
+    device = device_with_identifier(
+        device_registry, mock_config_entry, (DOMAIN, MEMBER)
+    )
     assert device is not None
 
     assert not await async_remove_config_entry_device(
