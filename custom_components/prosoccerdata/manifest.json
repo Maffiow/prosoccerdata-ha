@@ -1,6 +1,9 @@
 {
   "domain": "prosoccerdata",
   "name": "ProSoccerData",
+  "categories": [
+    "productivity_information"
+  ],
   "codeowners": [
     "@Maffiow"
   ],
